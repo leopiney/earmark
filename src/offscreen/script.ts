@@ -26,7 +26,7 @@ export interface ScriptHost {
 /** What the model needs to know about the item a script belongs to. */
 export type Context = Pick<NewItem, 'page' | 'lang' | 'solo'>
 
-/** A name that sounds right as it is: "Knowledge". */
+/** A name that sounds right as it is: "Overview". */
 const NAME = /^\p{L}[\p{L}\p{M}\s'’&-]*$/u
 
 /** What is said for one block: its own words, or what the model makes of them. */

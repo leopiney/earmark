@@ -16,20 +16,20 @@ const finished = (app: App) => expect(app.detail).toHaveText('Finished', { timeo
 const PROPERTIES = [
   'Four properties',
   'Select each property to see what it means.',
-  'Next-token prediction',
+  'Prediction',
   'It predicts one piece of text after another.',
   'Is there a refund for wrong words?',
   'No, but you can try again as often as you like.',
-  'Knowledge',
+  'Memory',
   'It knows what was written before it was trained.',
-  'Steerability',
+  'Guidance',
   'Short instructions work better than long ones.',
   'That was all about the properties.',
 ]
 
 test('opens every tab in order, and reads what it shows', async ({ app }) => {
   await read(app, '#tabs')
-  await expect(app.page.locator('.press-note')).toHaveText('Opening “Next-token prediction”')
+  await expect(app.page.locator('.press-note')).toHaveText('Opening “Prediction”')
   await app.hears(/^No, but you can try again/) // The answer to a question inside a tab.
   await expect(app.page.locator('#t2')).toHaveAttribute('aria-selected', 'false')
   await app.hears(/^It knows/)
@@ -45,7 +45,7 @@ test('picking what a tab shows reads all the tabs', async ({ app }) => {
   await read(app, '#p3')
   await finished(app)
   expect(await app.heard()).toEqual(PROPERTIES.slice(2, -1))
-  await expect(app.title).toHaveText('Next-token prediction, Knowledge, Steerability')
+  await expect(app.title).toHaveText('Prediction, Memory, Guidance')
 })
 
 test('works out what tabs show when the page says nothing', async ({ app }) => {

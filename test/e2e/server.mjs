@@ -56,11 +56,11 @@ function narration(messages) {
 /** Decides by a few words what the decision model would. */
 function decision(description) {
   const labels = /^Labels?: (.*)$/m.exec(description)[1]
-  if (/\bNext\b(?!-)|Continue/.test(labels)) return 'next'
+  if (/\bNext\b|Continue/.test(labels)) return 'next'
   if (/Read more|Show more|Show all/.test(labels)) return 'more'
   if (/npm|Python/.test(labels)) return 'variants'
   if (/refund|flip|Phase|Hallucination/.test(labels)) return 'expand'
-  if (/Knowledge|Overview|Requirements|Benefits|Discovery|slide \d/.test(labels)) return 'tabs'
+  if (/Memory|Overview|Requirements|Benefits|Discovery|slide \d/.test(labels)) return 'tabs'
   return 'other'
 }
 
