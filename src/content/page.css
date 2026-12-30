@@ -1,0 +1,29 @@
+/* Injected into the page. Highlights use the CSS Custom Highlight API, so the page's DOM stays untouched. */
+::highlight(earmark-hover) {
+  text-decoration: underline 1px color-mix(in srgb, currentcolor 55%, transparent);
+}
+::highlight(earmark-sentence) {
+  background-color: rgb(255 214 10 / 0.26);
+}
+::highlight(earmark-word) {
+  background-color: rgb(255 199 0 / 0.72);
+  color: #17181a;
+}
+
+[data-earmark] {
+  outline: 1.5px dashed rgb(222 168 0 / 0.55) !important;
+  outline-offset: 6px !important;
+}
+[data-earmark-now] {
+  outline: 3px solid rgb(255 199 0) !important;
+  outline-offset: 4px !important;
+}
+
+[data-earmark-picking],
+[data-earmark-picking] * {
+  cursor: crosshair !important;
+  user-select: none !important;
+}
+[data-earmark-picking] iframe[data-earmark-locked] {
+  pointer-events: none !important;
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A page that hides things</title>
+    <style>
+      body { font: 18px/1.6 sans-serif; margin: 0 auto; max-width: 700px; padding: 40px 0 900px; }
+      section { padding: 30px; }
+      .tab, .q, .card { cursor: pointer; }
+      .strip { overflow: hidden; width: 400px; }
+      .slides { display: flex; width: 1200px; transition: transform 0.25s; }
+      .slide { width: 400px; }
+      .squeezed { overflow: hidden; height: 0; }
+      .flip { width: 300px; height: 120px; position: relative; transform-style: preserve-3d; transition: transform 0.3s; cursor: pointer; }
+      .flip.turned { transform: rotateY(180deg); }
+      .flip > div { position: absolute; inset: 0; backface-visibility: hidden; }
+      .flip .back { transform: rotateY(180deg); }
+    </style>
+  </head>
+  <body>
+    <!-- Tabs that say what they are. Only the open one has its text on the page, as in most libraries. -->
+    <section id="tabs">
+      <h2>Four properties</h2>
+      <p>Select each property to see what it means.</p>
+      <div role="tablist">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="false">Next-token prediction</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Knowledge</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="true">Steerability</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" hidden></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>It knows what was written before it was trained.</p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3"><p>Short instructions work better than long ones.</p></div>
+      <p>That was all about the properties.</p>
+    </section>
+
+    <!-- Tabs that are only divs, sharing one panel that's filled anew. Nothing says which is open. -->
+    <section id="plain-tabs">
+      <div id="plain-strip"><div class="tab">Overview</div><div class="tab">Requirements</div><div class="tab">Benefits</div></div>
+      <div id="plain-panel"></div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions people ask</h2>
+      <div><h3><button class="q" aria-expanded="false">What is the refund policy?</button></h3></div>
+      <div><h3><button class="q" aria-expanded="false">Who gets a refund first?</button></h3></div>
+      <details><summary>Where is the small print?</summary><p>It is printed at the bottom of every page.</p></details>
+    </section>
+
+    <section id="cut">
+      <p id="teaser">The city was founded as a small harbour and grew quickly thanks to its…</p>
+      <a role="button" id="more">Read more</a>
+      <p>The next part of the story is about the sea.</p>
+    </section>
+
+    <!-- Many buttons with the same name, that change it. -->
+    <section id="list">
+      <div class="entry"><h3>The harbour</h3><button type="button">Show more</button></div>
+      <div class="entry"><h3>The market</h3><button type="button">Show more</button></div>
+      <div class="entry"><h3>The railway</h3><button type="button">Show more</button></div>
+    </section>
+
+    <section id="show">
+      <button type="button" id="back">Previous</button>
+      <button type="button" id="next">Next</button>
+      <div class="strip"><div class="slides">
+        <div class="slide"><p>The first slide sets the scene for you.</p></div>
+        <div class="slide"><p>The second slide explains the whole idea.</p></div>
+        <div class="slide"><p>The third slide wraps the story up nicely.</p></div>
+      </div></div>
+      <div id="dots">
+        <button type="button" aria-label="Go to slide 1"></button><button type="button" aria-label="Go to slide 2"></button>
+        <button type="button" aria-label="Go to slide 3"></button>
+      </div>
+      <p>This line comes after the slides.</p>
+    </section>
+
+    <section id="cards">
+      <p>Click a card to turn it around.</p>
+      <div class="flip"><div class="front">Hallucination</div><div class="back">A model states something false as if it were true.</div></div>
+    </section>
+
+    <section id="choose">
+      <label for="phase">Pick a phase of the project to see it.</label>
+      <select id="phase"><option>Discovery</option><option>Benefits</option></select>
+      <p id="chosen">Talk to people before you build anything.</p>
+    </section>
+
+    <!-- Sounds like a slideshow, but leads away. -->
+    <section id="away">
+      <p>This was the whole lesson, and there is another one after it.</p>
+      <button type="button" onclick="setTimeout(() => { location.href = '/other' }, 60)">Next lesson</button>
+    </section>
+
+    <section id="hands-off">
+      <p>These buttons are none of our business, so they stay as they are.</p>
+      <button type="button">Copy</button>
+      <button type="button">Mark as complete</button>
+      <div class="tab">Add to cart</div>
+      <form><button>Continue to payment</button></form>
+      <a href="/other">Next chapter</a>
+      <button type="button" aria-haspopup="menu">Requirements menu</button>
+      <div role="tablist">
+        <button role="tab" aria-selected="true">npm</button><button role="tab" aria-selected="false">pnpm</button>
+        <button type="button">Copy the command</button>
+      </div>
+      <p>The end of this part of the page.</p>
+    </section>
+
+    <script>
+      const $ = (selector) => document.querySelector(selector)
+      const all = (selector) => [...document.querySelectorAll(selector)]
+      window.pressed = []
+      addEventListener('click', (e) => window.pressed.push(e.target.textContent.trim().slice(0, 40)), true)
+
+      const texts = { p1: '<p>It predicts one piece of text after another.</p><button class="q" aria-expanded="false">Is there a refund for wrong words?</button>' }
+      for (const tab of all('#tabs [role=tab]')) {
+        // Like Radix, which reacts before the click is over.
+        tab.addEventListener('mousedown', () => {
+          for (const other of all('#tabs [role=tab]')) {
+            const panel = document.getElementById(other.getAttribute('aria-controls'))
+            other.setAttribute('aria-selected', other === tab)
+            panel.hidden = other !== tab
+            if (texts[panel.id]) panel.innerHTML = other === tab ? texts[panel.id] : ''
+          }
+        })
+      }
+
+      const parts = [
+        ['You will look after our data.', 'It is a small team with big plans.'],
+        ['Five years of experience are enough.', 'You speak Spanish and English.'],
+        ['There are thirty days of holiday.', 'You work from wherever you like.'],
+      ]
+      const fill = (i) => {
+        $('#plain-panel').innerHTML = `<h4>In short</h4><p>${parts[i][0]}</p><h4>In detail</h4><p>${parts[i][1]}</p>`
+      }
+      for (const [i, tab] of all('#plain-strip .tab').entries()) tab.addEventListener('click', () => setTimeout(fill, 120, i))
+      fill(0)
+
+      // Only one can be open, and a second click closes it.
+      const answers = {
+        'What is the refund policy?': 'You get your money back within a month.',
+        'Who gets a refund first?': 'Whoever asks first gets it first.',
+        'Is there a refund for wrong words?': 'No, but you can try again as often as you like.',
+      }
+      addEventListener('click', (e) => {
+        const button = e.target.closest('.q')
+        if (!button) return
+        const open = button.getAttribute('aria-expanded') === 'true'
+        for (const other of all('.q')) {
+          other.setAttribute('aria-expanded', 'false')
+          other.parentElement.querySelector(':scope > .answer')?.remove()
+        }
+        if (open) return
+        button.setAttribute('aria-expanded', 'true')
+        button.insertAdjacentHTML('afterend', `<p class="answer">${answers[button.textContent]}</p>`)
+      })
+
+      $('#more').addEventListener('click', () => {
+        $('#teaser').textContent = 'The city was founded as a small harbour and grew quickly thanks to its merchants. They came from everywhere.'
+        $('#more').textContent = 'Read less'
+      })
+
+      const entries = ['Boats left it every morning.', 'It opened on the first Sunday.', 'It changed everything for good.']
+      for (const [i, button] of all('.entry button').entries()) {
+        button.addEventListener('click', () => {
+          const isOpen = button.textContent === 'Show less'
+          button.textContent = isOpen ? 'Show more' : 'Show less'
+          if (isOpen) button.previousElementSibling.remove()
+          else button.insertAdjacentHTML('beforebegin', `<p>${entries[i]}</p>`)
+        })
+      }
+
+      let slide = 0
+      const go = (by) => {
+        slide = Math.max(0, Math.min(2, slide + by))
+        $('.slides').style.transform = `translateX(${-400 * slide}px)`
+      }
+      $('#next').addEventListener('click', () => go(1))
+      $('#back').addEventListener('click', () => go(-1))
+      for (const [i, dot] of all('#dots button').entries()) dot.addEventListener('click', () => go(i - slide))
+
+      $('.flip').addEventListener('click', () => $('.flip').classList.toggle('turned'))
+
+      $('#phase').addEventListener('change', (e) => {
+        $('#chosen').textContent = ['Talk to people before you build anything.', 'Everybody saves an hour every day.'][e.target.selectedIndex]
+      })
+    </script>
+  </body>
+</html>

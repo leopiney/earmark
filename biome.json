@@ -1,0 +1,8 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["**", "!dist", "!dist-mock", "!test-results"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 130 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "linter": { "rules": { "complexity": { "noImportantStyles": "off" } } },
+  "overrides": [{ "includes": ["test/e2e/*.html"], "linter": { "rules": { "a11y": "off" } } }]
+}

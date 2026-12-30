@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Earmark</title>
+  <path d="M24 8h58l30 30v74a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#ffc700"/>
+  <path d="M82 8l30 30H90a8 8 0 0 1-8-8z" fill="#17181a"/>
+  <g stroke="#17181a" stroke-width="10" stroke-linecap="round">
+    <path d="M38 68v12M55 52v44M72 60v28M89 69v10"/>
+  </g>
+</svg>

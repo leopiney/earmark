@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Earmark settings</title>
+    <link rel="stylesheet" href="options.css" />
+    <script src="options.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1><img src="icons/48.png" alt="" width="32" height="32" /> Earmark</h1>
+      <p class="intro" id="ready" role="status">Add two keys to start. They stay in this browser and are only sent to the service they belong to.</p>
+
+      <section>
+        <label for="elevenKey">ElevenLabs API key</label>
+        <p>Speaks the text. <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noreferrer">Create a key</a> with access to Text to Speech and Voices (read).</p>
+        <input id="elevenKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_…" />
+        <output id="elevenStatus" for="elevenKey"></output>
+        <div id="voiceField" hidden>
+          <label for="voiceId">Voice</label>
+          <div class="row">
+            <select id="voiceId"></select>
+            <button type="button" id="preview">Listen</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <label for="gatewayKey">Vercel AI Gateway key</label>
+        <p>Prepares pages for listening: leaves out counters and labels, says lists, symbols and formulas the way a person would, and describes tables, images and code. <a href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys" target="_blank" rel="noreferrer">Create a key</a>. Without it, text is read as it is, tables row by row and images by their alt text.</p>
+        <input id="gatewayKey" type="password" autocomplete="off" spellcheck="false" placeholder="vck_…" />
+        <output id="gatewayStatus" for="gatewayKey"></output>
+        <label class="check"><input id="rewriteText" type="checkbox" /> Prepare all text for listening</label>
+        <p class="note">When off, only formulas, code names and paths are reworded.</p>
+        <label class="check"><input id="openParts" type="checkbox" /> Open tabs and collapsed parts</label>
+        <p class="note">Presses tabs, “Read more”, slideshows and the like to read what they hide. Never links, forms, quizzes or anything that saves or sends.</p>
+        <label class="check"><input id="describeImages" type="checkbox" /> Describe images inside articles</label>
+      </section>
+
+      <details>
+        <summary>Models</summary>
+        <label for="ttsModel">Speech model</label>
+        <p>Must start with <code>eleven_v4</code> or <code>eleven_v3</code>.</p>
+        <input id="ttsModel" spellcheck="false" />
+        <label for="llmModel">Language model</label>
+        <p>Any <a href="https://vercel.com/ai-gateway/models" target="_blank" rel="noreferrer">AI Gateway model</a> that accepts images.</p>
+        <input id="llmModel" spellcheck="false" list="models" />
+        <datalist id="models"></datalist>
+        <label for="decisionModel">Decision model</label>
+        <p>Decides which buttons and tabs to press. Any <a href="https://vercel.com/ai-gateway/models?capabilities=decision" target="_blank" rel="noreferrer">decision model</a> on the AI Gateway.</p>
+        <input id="decisionModel" spellcheck="false" />
+      </details>
+    </main>
+  </body>
+</html>
